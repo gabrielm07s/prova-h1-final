@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "restore",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["restore", "Uniaraxa.sln"],
+      "problemMatcher": []
+    },
+    {
+      "label": "restore offline",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["restore", "Uniaraxa.sln", "--configfile", "NuGet.Config", "-p:NuGetAudit=false"],
+      "problemMatcher": []
+    },
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["build", "Uniaraxa.sln", "--no-restore", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "run",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run", "--project", "Uniaraxa.API", "--no-restore", "--launch-profile", "Uniaraxa.API"],
+      "problemMatcher": "$msCompile",
+      "isBackground": true
+    }
+  ]
+}

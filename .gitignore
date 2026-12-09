@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.cache-offline/
+.cache-professor/
+*.db
+*.db-shm
+*.db-wal

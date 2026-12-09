@@ -1,0 +1,47 @@
+AMBIENTE LOCAL PARA A PROVA — prova-h1
+
+Pasta do projeto:
+C:\Users\Gabriels\Desktop\prova-h1
+
+COMO INICIAR
+1. Abra a pasta prova-h1 na Área de Trabalho.
+2. Dê dois cliques em Executar.bat e mantenha a janela aberta.
+3. Abra no navegador: http://localhost:5080/swagger
+4. Para parar, pressione Ctrl+C na janela da API.
+
+NO VS CODE
+Abra a pasta inteira prova-h1. A solução é Uniaraxa.sln.
+O perfil de depuração já configurado é Uniaraxa.API (F5).
+Pare Executar.bat antes de usar F5, para liberar a porta 5080.
+As extensões C#, C# Dev Kit e .NET Install Tool estão instaladas.
+O perfil F5 não foi executado durante a validação; a API foi testada pela linha de comando.
+
+FUNCIONAMENTO OFFLINE
+As dependências foram baixadas nas versões declaradas pelo projeto.
+PacotesNuGet contém 14 arquivos de pacotes, incluindo dependências transitivas.
+Não é necessário rodar Preparar-Professor.bat para começar.
+Validar-Offline.bat recria o cache de dependências e recompila com os pacotes locais.
+Execute esse validador com a API parada.
+
+BANCO DE DADOS
+SQLite local: Uniaraxa.API\prova.db
+O projeto cria a tabela Veiculo automaticamente (Placa única).
+Diagnóstico: http://localhost:5080/health
+Endpoint de veículos: http://localhost:5080/api/veiculos
+
+VALIDAÇÃO REALIZADA EM 09/12/2026
+- SDK .NET 8.0.428 e runtime ASP.NET Core 8 instalados.
+- Restauração exclusivamente por PacotesNuGet após apagar o cache local.
+- Compilação da solução: zero erros e zero avisos.
+- Health e conexão SQLite: OK.
+- Swagger UI e documento OpenAPI: OK.
+- Cadastro, consulta, atualização persistida e exclusão: OK.
+- Consulta após exclusão: 404; produto inválido: 400.
+- Produto temporário usado na validação removido.
+
+AJUSTES LOCAIS
+Validar-Offline.bat e Preparar-Professor.bat:
+opção --no-http-cache substituída por --no-cache, aceita pelo SDK .NET 8 instalado.
+O código da aplicação e as versões das dependências foram preservados.
+A cópia original em Downloads foi preservada. Nenhuma alteração foi publicada no GitHub.
+A API foi encerrada após os testes para liberar a porta para a prova.
